@@ -1,12 +1,10 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import FlapBoard from '../components/FlapBoard.astro';
 import Icon from '../components/Icon.astro';
-import portrait from '../assets/portrait.jpeg';
 import { profile, socials, experience, skills, projects } from '../data/site';
 
 // The CV button only appears once public/resume.pdf exists, so the site never links to a missing file.
@@ -23,7 +21,7 @@ const heading = 'font-display text-4xl font-semibold tracking-tight text-ink sm:
   <main id="main">
     <!-- Hero: the one loud moment on the page -->
     <section id="top" class="border-b border-line/60">
-      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 md:grid-cols-[1fr_auto] md:pt-24 md:pb-28">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 md:pt-24 md:pb-28">
         <div class="min-w-0">
           <div class="inline-block max-w-full rounded-md bg-board p-3 shadow-[inset_0_0_0_1px_var(--color-line)] sm:p-4">
             <FlapBoard as="h1" text={profile.name} class="text-[clamp(1.75rem,8.2vw,5.25rem)]" />
@@ -35,7 +33,7 @@ const heading = 'font-display text-4xl font-semibold tracking-tight text-ink sm:
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${profile.email}`}
-              class="inline-flex items-center gap-2 rounded bg-signal px-5 py-3 font-semibold text-night hover:bg-[#ffd451]"
+              class="inline-flex items-center gap-2 rounded bg-signal px-5 py-3 font-semibold text-on-signal hover:bg-signal-hover"
             >
               <Icon name="mail" />
               Email me
@@ -63,14 +61,6 @@ const heading = 'font-display text-4xl font-semibold tracking-tight text-ink sm:
           </div>
         </div>
 
-        <Image
-          src={portrait}
-          alt={`Portrait of ${profile.name}`}
-          width={250}
-          height={250}
-          loading="eager"
-          class="order-first size-28 rounded-full ring-4 ring-signal ring-offset-4 ring-offset-night sm:size-36 md:order-none md:size-52"
-        />
       </div>
     </section>
 
@@ -144,7 +134,7 @@ const heading = 'font-display text-4xl font-semibold tracking-tight text-ink sm:
           </div>
           <ul class="divide-y divide-line border-y border-line">
             {projects.map((project) => (
-              <li class="grid gap-3 py-8 md:grid-cols-[1fr_auto] md:gap-8">
+              <li class="grid gap-3 py-8 md:gap-8">
                 <div class="max-w-[38rem]">
                   <h3 class="font-display text-2xl font-semibold text-ink">{project.name}</h3>
                   <p class="mt-2 leading-relaxed text-mist">{project.summary}</p>

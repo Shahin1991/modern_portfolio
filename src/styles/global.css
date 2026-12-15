@@ -7,17 +7,50 @@
 
 /* Night-apron blues with taxiway yellow: the palette of an airfield after dark. */
 @theme {
-  --color-night: #172031;
-  --color-apron: #1f2a3f;
-  --color-board: #0d1424;
-  --color-flap: #1b2438;
-  --color-line: #33415c;
-  --color-ink: #ece9e1;
-  --color-mist: #a3acbc;
-  --color-signal: #f2c230;
+  --color-night: var(--c-night);
+  --color-apron: var(--c-apron);
+  --color-board: var(--c-board);
+  --color-flap: var(--c-flap);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-mist: var(--c-mist);
+  --color-signal: var(--c-signal);
+  --color-signal-hover: var(--c-signal-hover);
+  --color-on-signal: var(--c-on-signal);
 
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+/* Dark is the default; light applies via data-theme="light" (set before paint by the inline script in Layout). */
+:root {
+  color-scheme: dark;
+  --c-night: #172031;
+  --c-apron: #1f2a3f;
+  --c-board: #0d1424;
+  --c-flap: #1b2438;
+  --c-flap-low: #182033;
+  --c-line: #33415c;
+  --c-ink: #ece9e1;
+  --c-mist: #a3acbc;
+  --c-signal: #f2c230;
+  --c-signal-hover: #ffd451;
+  --c-on-signal: #172031;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-night: #f7f5ef;
+  --c-apron: #ebe7dc;
+  --c-board: #172031;
+  --c-flap: #243049;
+  --c-flap-low: #1d2740;
+  --c-line: #c9c3b3;
+  --c-ink: #172031;
+  --c-mist: #4b5568;
+  --c-signal: #8a5f00;
+  --c-signal-hover: #6f4c00;
+  --c-on-signal: #ffffff;
 }
 
 @layer base {
@@ -41,7 +74,7 @@
 
   ::selection {
     background: var(--color-signal);
-    color: var(--color-night);
+    color: var(--color-on-signal);
   }
 
   :focus-visible {
@@ -60,8 +93,8 @@
     width: 0.78em;
     height: 1.18em;
     border-radius: 0.08em;
-    background: linear-gradient(var(--color-flap) 50%, #182033 50%);
-    color: var(--color-ink);
+    background: linear-gradient(var(--c-flap) 50%, var(--c-flap-low) 50%);
+    color: #ece9e1;
     font-family: var(--font-display);
     font-weight: 600;
     line-height: 1;
@@ -78,6 +111,6 @@
   }
 
   .flap[data-flipping] {
-    color: var(--color-mist);
+    color: #a3acbc;
   }
 }
