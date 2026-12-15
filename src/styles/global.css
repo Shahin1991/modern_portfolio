@@ -42,9 +42,9 @@
   color-scheme: light;
   --c-night: #f7f5ef;
   --c-apron: #ebe7dc;
-  --c-board: #172031;
-  --c-flap: #243049;
-  --c-flap-low: #1d2740;
+  --c-board: #ddd8c9;
+  --c-flap: #fffdf8;
+  --c-flap-low: #f0ece0;
   --c-line: #c9c3b3;
   --c-ink: #172031;
   --c-mist: #4b5568;
@@ -94,7 +94,7 @@
     height: 1.18em;
     border-radius: 0.08em;
     background: linear-gradient(var(--c-flap) 50%, var(--c-flap-low) 50%);
-    color: #ece9e1;
+    color: var(--color-ink);
     font-family: var(--font-display);
     font-weight: 600;
     line-height: 1;
@@ -111,6 +111,6 @@
   }
 
   .flap[data-flipping] {
-    color: #a3acbc;
+    color: var(--color-mist);
   }
 }

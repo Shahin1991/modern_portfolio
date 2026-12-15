@@ -57,12 +57,34 @@ export const skills = [
 
 export const projects = [
   {
+    name: 'PL Analysis',
+    summary:
+      'Premier League stats and history since 1992/93: an all-time table, head-to-head records, a season explorer for every season, manager records, expected goals, and records and streaks.',
+    stack: ['Web app', 'Cloudflare Workers'],
+    repo: null,
+    demo: 'https://pl-analysis.shahinnazer.com',
+  },
+  {
+    name: 'Habit Tracker',
+    summary: 'A simple daily tracker for prayers and Quran reading, so you can see at a glance what you have done today.',
+    stack: ['Web app'],
+    repo: null,
+    demo: 'https://tracker.shahinnazer.com',
+  },
+  {
+    name: 'dxjsutils',
+    summary: 'A productivity toolbox of small utilities that run in the browser. It is a single-page app with no sign-up.',
+    stack: ['React', 'JavaScript'],
+    repo: null,
+    demo: 'https://tools.shahinnazer.com',
+  },
+  {
     name: 'Kids Learning Hub',
     summary:
       'An offline-first learning app for children aged 2 to 8, with activities and 3D mini-games grouped by age. There are no fail states: wrong answers get a gentle nudge instead of a buzzer.',
     stack: ['Next.js', 'React', 'TypeScript', 'Three.js', 'IndexedDB'],
     repo: 'https://github.com/Shahin1991/kids-fun-learning',
-    demo: null,
+    demo: 'https://kids-fun-learning.shahinnazer.com',
   },
   {
     name: 'Emirates flight status',

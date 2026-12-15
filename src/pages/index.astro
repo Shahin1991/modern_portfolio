@@ -149,10 +149,12 @@ const heading = 'font-display text-4xl font-semibold tracking-tight text-ink sm:
                       <span class="sr-only">of {project.name}</span>
                     </a>
                   )}
-                  <a href={project.repo} class="inline-flex items-center gap-1.5 font-medium text-ink hover:text-signal">
-                    Source <Icon name="github" class="size-4" />
-                    <span class="sr-only">of {project.name}</span>
-                  </a>
+                  {project.repo && (
+                    <a href={project.repo} class="inline-flex items-center gap-1.5 font-medium text-ink hover:text-signal">
+                      Source <Icon name="github" class="size-4" />
+                      <span class="sr-only">of {project.name}</span>
+                    </a>
+                  )}
                 </div>
               </li>
             ))}
